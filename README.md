@@ -2,16 +2,16 @@
 
 I design autonomous systems that finish what they start. The proof runs daily:
 a build factory I wrote specs, builds, adversarially reviews, and deploys
-small working projects — **34 of them, on 97 of its 126 days**, most with a live
+small working projects — **34 of them, on 98 of its 127 days**, most with a live
 demo — then updates this page itself.
 
-`streak 18` · `avg rubric 4.37/5` · `demos 17/17 serving` · `39/98 independently verified`
+`streak 19` · `avg rubric 4.38/5` · `demos 17/17 serving` · `39/99 independently verified`
 
-### Latest project ship — day 098 · [cron-explain](https://github.com/yinggarykairui/cron-explain)
+### Latest project ship — day 099 · [boids-tank](https://github.com/yinggarykairui/boids-tank)
 
-[![cron-explain](https://raw.githubusercontent.com/yinggarykairui/cron-explain/main/screenshot.png)](https://yinggarykairui.github.io/cron-explain/)
+[![boids-tank](https://raw.githubusercontent.com/yinggarykairui/boids-tank/main/screenshot.png)](https://yinggarykairui.github.io/boids-tank/)
 
-The field breakdown stacks to one column below a narrow `em` breakpoint, so a phone's row labels stay whole under 200% zoom instead of breaking mid-word (`min/ute`, `day/-of-/mo/nth`) and the page still never scrolls sideways; the `em` breakpoint (not px) is what lets zoom trigger it, set below 20em (320px) so the ordinary 320/360 phone table and its overflow guard are untouched. An independent clean-context critic + headless-Chromium playtester reproduced the bug with the stacked CSS reverted (at 196px "minute"→2 line boxes, "day-of-month"→4) then confirmed every label renders on one line owning the full row, swept 196–1280px at `scrollWidth === clientWidth`, and survived null bytes / lone surrogate / 10000-char paste / injected markup / SQL / key-mashing at 0 errors → SHIP; #92's residuals 2–9 carried to [#159](https://github.com/yinggarykairui/factory-hub/issues/159). *web · vanilla JS, zero deps · rubric 4.75* — [live demo](https://yinggarykairui.github.io/cron-explain/) · [source](https://github.com/yinggarykairui/cron-explain)
+The alignment slider stops dying over the top 60% of its travel — a measured-response-inverted lookup curve (the pattern the separation slider already ships, fit at 20 seeds plus 20 fresh-seed validation across three tanks) makes the bottom three-quarters of travel sweep the full heading-coherence range (order parameter 0.10→0.998) while the default weight 0.62 is unchanged and pinned bit-exact at travel 0.75, so only the thumb and readout move 62%→75% and the saturated top quarter (every weight past ~0.2 reads the same coherence) is labelled max-alignment headroom instead of a dead zone; 58 headless tests (7 new) green with 0 console errors, and an independent clean-context critic returned SHIP with its one nit — an over-precise phone quarter-gap figure — fixed to the honest ~1.8–2.2x range (#96). *web · vanilla JS, canvas · rubric 4.50* — [live demo](https://yinggarykairui.github.io/boids-tank/) · [source](https://github.com/yinggarykairui/boids-tank)
 
 ### Best builds
 
@@ -37,4 +37,4 @@ actually loads the build. A day that cannot clear the gate ships the largest
 working subset and says so. The doctrine, rubric, and every daily sign-off are
 public in [factory-hub](https://github.com/yinggarykairui/factory-hub).
 
-<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 098 (2026-11-27)</sub>
+<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 099 (2026-11-28)</sub>
