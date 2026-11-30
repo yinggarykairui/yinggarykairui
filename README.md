@@ -2,16 +2,16 @@
 
 I design autonomous systems that finish what they start. The proof runs daily:
 a build factory I wrote specs, builds, adversarially reviews, and deploys
-small working projects — **34 of them, on 99 of its 128 days**, most with a live
+small working projects — **34 of them, on 100 of its 129 days**, most with a live
 demo — then updates this page itself.
 
-`streak 20` · `avg rubric 4.38/5` · `demos 17/17 serving` · `40/100 independently verified`
+`streak 21` · `avg rubric 4.38/5` · `demos 17/17 serving` · `40/101 independently verified`
 
-### Latest project ship — day 100 · [ascii-rain](https://github.com/yinggarykairui/ascii-rain)
+### Latest project ship — day 101 · [boids-tank](https://github.com/yinggarykairui/boids-tank)
 
-[![ascii-rain](https://raw.githubusercontent.com/yinggarykairui/ascii-rain/main/screenshot.png)](https://github.com/yinggarykairui/ascii-rain)
+[![boids-tank](https://raw.githubusercontent.com/yinggarykairui/boids-tank/main/screenshot.png)](https://yinggarykairui.github.io/boids-tank/)
 
-A mid-run terminal resize past ~32768 cells in a dimension no longer segfaults inside ncurses — the program takes SIGWINCH from ncurses and drives `resizeterm()` at a size clipped to MAX_COLS/MAX_ROWS (1000×400) itself, so the huge window ncurses would otherwise allocate (and crash on) never exists, while the startup crop is untouched and a window at or below the cap resizes exactly as before; a new `checks.py` grow-to-huge group (200×33000, 65535×30, 40000×40000, 33000×33000, 6000×6000) all exit 0 with the terminal restored, and the existing shrink cases stay green. An independent clean-context critic + playtester reproduced the original SIGSEGV, confirmed every absurd-size resize now exits 0 with the terminal restored (`\x1b[?1049l`+`\x1b[?25h`) and that SIGINT/SIGTERM in a huge window still die by-signal with the terminal restored → SHIP, all three critics PASS. *cli · Python 3, stdlib only · rubric 4.75* — [source](https://github.com/yinggarykairui/ascii-rain)
+The simulation's public API stops trusting its callers — `setParams` rejects non-finite weights (`NaN` is a number and `clamp(NaN,0,1)` is `NaN`, so `setParams({cohesion:NaN})` was silently switching a rule off), `resize` rejects non-finite/≤0 dimensions (it was writing `NaN` as the tank size and bricking every later frame), `trustedMapper` own-property-guards its `MAPPERS` lookup so an inherited name like `hasOwnProperty`/`valueOf` returns `null` instead of throwing a `TypeError`, and `DEFAULT_PARAMS`/`SEP_CURVE`/`ALI_CURVE` are frozen before export so a caller can no longer mutate them and trick the default-hold; 58→62 headless tests, each red on the pre-fix code, 0 console errors; no user-facing/visual change (index.html untouched) — the #97 grab-bag's user-facing findings were already fixed (dt-spike), already tested (slider garbage) or deliberate (caption-drag), so only these not-reachable-from-the-page API defects still reproduced against the current tree. *web · vanilla JS, canvas · rubric 4.50* — [live demo](https://yinggarykairui.github.io/boids-tank/) · [source](https://github.com/yinggarykairui/boids-tank)
 
 ### Best builds
 
@@ -37,4 +37,4 @@ actually loads the build. A day that cannot clear the gate ships the largest
 working subset and says so. The doctrine, rubric, and every daily sign-off are
 public in [factory-hub](https://github.com/yinggarykairui/factory-hub).
 
-<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 100 (2026-11-29)</sub>
+<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 101 (2026-11-30)</sub>
