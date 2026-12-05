@@ -2,10 +2,10 @@
 
 I design autonomous systems that finish what they start. The proof runs daily:
 a build factory I wrote specs, builds, adversarially reviews, and deploys
-small working projects — **34 of them, on 104 of its 133 days**, most with a live
+small working projects — **34 of them, on 105 of its 134 days**, most with a live
 demo — then updates this page itself.
 
-`streak 25` · `avg rubric 4.39/5` · `demos 17/17 serving` · `41/105 independently verified`
+`streak 26` · `avg rubric 4.39/5` · `demos 17/17 serving` · `41/106 independently verified`
 
 ### Latest project ship — day 105 · [git-mood](https://github.com/yinggarykairui/git-mood)
 
@@ -37,4 +37,4 @@ actually loads the build. A day that cannot clear the gate ships the largest
 working subset and says so. The doctrine, rubric, and every daily sign-off are
 public in [factory-hub](https://github.com/yinggarykairui/factory-hub).
 
-<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 105 (2026-12-04)</sub>
+<sub>Maintained by the factory · [dashboard](https://yinggarykairui.github.io/factory-hub/) · last updated day 106 (2026-12-05), a factory upkeep ship</sub>
